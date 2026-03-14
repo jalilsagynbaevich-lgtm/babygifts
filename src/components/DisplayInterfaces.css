@@ -1,0 +1,133 @@
+:root {
+  --bg-color: #f8fafc;
+  --text-main: #333;
+  --text-muted: #888;
+}
+
+.container {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 1000px;
+  margin: 40px auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+
+.logo-brand { font-weight: 800; font-size: 24px; margin-right: 8px; }
+.logo-text { color: var(--text-muted); font-size: 18px; }
+
+.search-bar {
+  background: #f1f5f9;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  width: 300px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  margin-left: 10px;
+  outline: none;
+  width: 100%;
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding-top: 50px; /* Место для вылетающих персонажей */
+}
+
+.card-wrapper {
+  position: relative;
+  width: 240px;
+  transition: transform 0.3s ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-10px);
+}
+
+.card-bg {
+  height: 180px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.character-img-box {
+  position: absolute;
+  top: -60px; /* Картинка выходит за пределы */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 200px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Для эффекта как на картинке используйте PNG без фона */
+}
+
+.card-info h3 { margin: 0; font-size: 24px; }
+.card-info p { margin: 5px 0 0; font-size: 12px; opacity: 0.8; }
+.card-info span { font-weight: bold; }
+
+/* Footer */
+.footer {
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.socials a {
+  margin-right: 20px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.pagination {
+  display: flex;
+  gap: 20px;
+}
+
+.pagination button {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
