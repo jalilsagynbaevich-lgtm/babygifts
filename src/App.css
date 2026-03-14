@@ -1,42 +1,91 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* ProductCard.css */
+
+
+
+.product-card {
   text-align: center;
+  transition: transform 0.3s;
+  position: relative;
+  background: #fff;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.image-container {
+  position: relative;
+  overflow: hidden;
+  background: #f9f9f9;
+  border: 1px solid #eee;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.badge-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #000;
+  color: #fff;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: bold;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.hover-actions {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  transition: bottom 0.3s;
 }
 
-.card {
-  padding: 2em;
+.product-card:hover .hover-actions {
+  bottom: 20px;
 }
 
-.read-the-docs {
-  color: #888;
+.hover-actions button {
+  background: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+
+.product-info h3 {
+  font-size: 14px;
+  margin: 15px 0 5px;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.current-price { color: #d63031; font-weight: bold; }
+.old-price { text-decoration: line-through; color: #999; margin-right: 8px; font-size: 13px; }
+
+/* Banners.css */
+.contact-banner {
+  background: url('path-to-wood-bg.jpg') #f4ece1; /* Нужна текстура дерева */
+  padding: 40px;
+  text-align: center;
+  margin: 40px 0;
+  border-top: 1px solid #eee;
+}
+
+.promo-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.promo-box {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  color: #fff;
+}
+
+.birthday-promo { background-image: url('gifts-bg.jpg'); background-color: #d8b4a0; }
+.discount-promo { background-image: url('girl-bg.jpg'); background-color: #f1c40f; }
+

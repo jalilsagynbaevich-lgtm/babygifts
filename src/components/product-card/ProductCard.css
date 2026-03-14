@@ -1,0 +1,178 @@
+/* ProductCard.css */
+
+/* Контейнер для сетки карточек */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* Сама карточка */
+.product-card {
+  background: #fff;
+  transition: all 0.3s ease;
+  position: relative;
+  text-align: center;
+}
+
+/* Контейнер изображения */
+.image-container {
+  position: relative;
+  background-color: #f9f9f9;
+  border: 1px solid #f1f1f1;
+  overflow: hidden;
+  aspect-ratio: 1 / 1; /* Делает область картинки квадратной */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-container img {
+  max-width: 80%;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+/* Бейдж NEW в углу */
+.badge-new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #222;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 4px 10px;
+  z-index: 2;
+}
+
+/* Кнопки при наведении (Action Buttons) */
+.hover-actions {
+  position: absolute;
+  bottom: -50px; /* Скрыты по умолчанию */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  transition: bottom 0.3s ease;
+}
+
+.product-card:hover .hover-actions {
+  bottom: 0;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.hover-actions button {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.hover-actions button:hover {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+/* Инфо блок (текст под картинкой) */
+.product-info {
+  padding: 15px 5px;
+}
+
+.product-info h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #333;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.price-tag {
+  margin-bottom: 8px;
+}
+
+.current-price {
+  font-weight: bold;
+  color: #333;
+  font-size: 15px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #aaa;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+/* Звездочки рейтинга */
+.rating {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr); /* По 2 в ряд на мобилках */
+    gap: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+    gap: 20px;
+  }
+}
+
+/* Маленькие планшеты и большие телефоны (до 768px) */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    gap: 15px;
+  }
+  
+  .product-info h3 {
+    font-size: 12px; /* Уменьшаем шрифт заголовка */
+  }
+}
+
+/* Мобильные телефоны (до 480px) */
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr; /* 1 колонка на весь экран */
+  }
+
+  /* На мобилках лучше показать кнопки сразу, так как ховера (наведения мышкой) нет */
+  .hover-actions {
+    bottom: 10px;
+    opacity: 0.8;
+  }
+  
+  .badge-new {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+}
